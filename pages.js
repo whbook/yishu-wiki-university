@@ -1,8 +1,8 @@
 const chapters = [
-  [3,'产品概览','Overview'],[8,'友商产品对比','Comparison'],
-  [12,'版权与审核','Compliance'],[14,'采购与服务','Services']
+  [3,'产品概览','Overview'],[7,'友商产品对比','Comparison'],
+  [11,'版权与审核','Compliance'],[13,'采购与服务','Services']
 ];
-const titles = ['封面','目录','资源内容规模','产品介绍视频','艺术专业的作用与意义','人文专业的作用与意义','理工专业的作用与意义',
+const titles = ['封面','目录','资源内容规模','艺术专业的作用与意义','人文专业的作用与意义','理工专业的作用与意义',
   '资源规模对比','图像品质对比','搜索功能比对','教学功能对比',
   '作品来源与版权','意识形态与内容审核','配套活动与服务','单位接入与采购服务'];
 const pad = n => String(n).padStart(2,'0');
@@ -45,12 +45,6 @@ function directory(){
   return `<article class="spread directory"><div class="heading"><h1>目录 <small>Contents</small></h1></div>
     <div class="groups">${groups}</div><div class="notes">使用键盘方向键、底部分页或左右滑动浏览　·　按 Esc 关闭弹窗</div></article>`;
 }
-const videoPage = () => section(4,'产品介绍视频',
-  `<div class="screen"><video controls playsinline preload="metadata" poster="media/video3.webp" src="media/overview.mp4" aria-label="艺术维基全功能版介绍片"></video>
-  <aside><h3>视频小节</h3>
-  ${[[0,'产品简介与资源规模'],[57,'高清图像浏览'],[76,'组合检索与以图搜图'],[117,'作品关联与元数据'],[144,'教学自由标注'],[187,'龙脉书典'],[197,'AI问答与文章创作']].map(([s,t])=>`<button data-time="${s}"><b>${pad(Math.floor(s/60))}:${pad(s%60)}</b>${t}</button>`).join('')}
-  </aside></div>`);
-
 const reel = items => {
   const row = ([kind,name,file,count]) => `<div class="reel-item"><img src="media/majors/${file}" alt=""><small>${kind}</small><span>${esc(name)}</span>${count?`<b>${count.toLocaleString('zh-CN')} 幅</b>`:''}</div>`;
   const html = items.map(row).join('');
@@ -58,7 +52,7 @@ const reel = items => {
 };
 const majorPage = (n,title,lead,reasons,items) => section(n,title,
   `<div class="major-layout"><section><p class="lead">${lead}</p>${facts(reasons)}</section>${reel(items)}</div>`,'','major-page');
-const artMajorPage = () => majorPage(5,titles[4],
+const artMajorPage = () => majorPage(4,titles[3],
   '艺术判断依赖细看。笔锋、墨色、绢纹和颜料层次，要放大到接近原作的尺度，临摹和赏析才有可以讨论的对象。作者、馆藏、题跋和印鉴这些可核对的档案，则让史论研究和创作参考回到可靠的出处。',
   [
     ['课堂临摹','书法、绘画课可放大碑帖、笔触和绢本纹理，对照局部讲解用笔、结构和设色。'],
@@ -84,7 +78,7 @@ const artMajorPage = () => majorPage(5,titles[4],
     ['书籍','郁冈斋墨妙 十卷','5ea2989f19c4.webp'],
     ['书籍','胡氏印存','4e246b53fa80.webp']
   ]);
-const humanitiesPage = () => majorPage(6,titles[5],
+const humanitiesPage = () => majorPage(5,titles[4],
   '人文专业要讲清一个时代，文字和图像都是材料。照片、舆图、碑刻和古籍图像保存了文献之外的现场；和史料放在一起读，制度、城市与社会生活才有可以指认的细节。',
   [
     ['文史互证','历史照片、舆图、墓志和人物图像可与文献对读，讲解制度、城市和社会生活。'],
@@ -113,7 +107,7 @@ const humanitiesPage = () => majorPage(6,titles[5],
     ['书籍','黄山志定本','0fef345e04f3.webp'],
     ['书籍','塔里木盆地考古记','46dda9718003.webp']
   ]);
-const stemPage = () => majorPage(7,titles[6],
+const stemPage = () => majorPage(6,titles[5],
   '理工知识最终要回到可观察的对象。营造图稿、工艺图谱、本草和星图，记录了结构如何建成、材料如何加工、仪器如何使用。建筑、工程、农学、医学和自然科学课程借助这些图像，可以把原理和具体的工序、标本与测算对上看。',
   [
     ['工程营造','铁路、建筑、舟船和营造图稿可用于建筑史、工程制图和结构对照。'],
@@ -162,13 +156,13 @@ const resources = () => section(3,titles[2],
     <div class="zoom-tools"><button data-zoom="out" aria-label="缩小">−</button><button data-zoom="in" aria-label="放大">＋</button><button data-zoom="home">全图</button><button data-zoom="detail">看细节</button></div>
   </div><div class="notes"><div><button id="mode" class="link"></button></div></div>`,'','zoom-page');
 
-const rights=()=>section(12,'作品来源与知识产权',split(
+const rights=()=>section(11,'作品来源与知识产权',split(
   figure('monet','莫奈《干草堆，雪景效果，早晨》 · 保罗·盖蒂博物馆','plain'),
   `${facts([['公共版权作品','作者去世50年以上（部分国家为60年、70年）、进入公有领域的作品可自由使用。'],
     ['CC0共享版权作品','查阅原发布机构或权利人的 CC0 声明，确认适用的图像版本与范围。<small>CC0 是“知识共享”组织的版权协议，此协议权利人放弃著作权，允许自由使用（包括商用）。目前，全球约 2,100 所艺术机构以此协议共享作品。</small>'],
     ['签约授权作品','依据艺术家或艺术机构的授权协议区分展示、分发等权利。仅获展示授权的作品不提供原图下载。']])}
     <blockquote class="pledge">1. 本产品上线至今，尚无1例版权相关纠纷与诉讼。<br>2. 一切版权责任由产品开发单位承担，与使用单位无关。</blockquote>`));
-const review=()=>section(13,'意识形态与内容安全',
+const review=()=>section(12,'意识形态与内容安全',
   `<div class="safety"><div class="four" aria-label="四重审核机制"><span class="shield" aria-hidden="true">${shieldIcon}</span>${[
     ['专业人工审核','全库作品由人工逐幅审核图像与元数据，涉及政治、民族、色情、宗教、暴恐等敏感内容的作品严格审查、全面下架。'],
     ['自研元数据与图像审核','使用自研技术筛查作品文字信息和图像风险。'],
@@ -189,7 +183,7 @@ const scalePage=()=>{
   const rows=products.filter(([name])=>name!=='橙艺艺术在线').map(([name,n,p])=>`
     <div><strong>${name}</strong><div class="bar"><i style="width:${n/wikiCount*100}%"></i></div><b>${n}</b>
       <span class="ratio">${name==='艺术维基'?'—':`约 ${(wikiCount/n).toFixed(2)} 倍`}</span><p>${p}</p></div>`).join('');
-  return section(8,'资源规模对比',
+  return section(7,'资源规模对比',
     `<div class="bars"><small><span>作品图像数量　/　万幅</span><span>艺术维基 ÷ 对比产品</span></small>${rows}</div>
     <p class="note"><strong>橙艺艺术在线</strong>　主要内容为艺术图书与视频课程，与以上主打艺术作品图像的产品定位有较大区别，不以图像数量衡量（艺术图像约1.5万幅），故不纳入上表。</p>`);
 };
@@ -198,7 +192,7 @@ const pairs=[
   [9,10,'维米尔《戴珍珠耳环的少女》','ArtLib','',11.45*1024,37.7,[0.50,0.21,0.40,0.38]],
   [4,5,'张择端《清明上河图》','ArtLib','比较街市人物、店招和屋檐细节；长卷研究还应核对卷尾、题跋与印鉴的收录范围。',3.66*1024,54,[0.367,0.41,0.232,0.38]]
 ];
-const quality=()=>section(9,'图像品质抽样对比',
+const quality=()=>section(8,'图像品质抽样对比',
   `<div id="comparison"></div>
   <table class="compare-table" id="compareTable">
     <thead><tr><th>作品</th><th>艺术维基</th><th>对照方</th><th>体积对比</th></tr></thead>
@@ -215,7 +209,7 @@ const searchFeatures=[
   ['以图搜图','支持电脑上传、手机扫码上传或粘贴图片网址，查找相同或相似作品','有此功能，长期报错无法使用','不支持','可按画面局部内容检索'],
   ['色彩检索','可按 18 种主色调检索','不支持','不支持','不支持']
 ];
-const featurePage=()=>section(10,titles[9],
+const featurePage=()=>section(9,titles[8],
   `<div class="matrix"><table aria-label="四款产品的搜索功能比对">
     <thead><tr><th scope="col">检索功能</th>${searchProducts.map(name=>`<th scope="col">${name}</th>`).join('')}</tr></thead>
     <tbody>${searchFeatures.map(([feature,...cells])=>`<tr><th scope="row">${feature}</th>${cells.map((text,i)=>`<td data-product="${searchProducts[i]}">${text}</td>`).join('')}</tr>`).join('')}</tbody>
@@ -232,19 +226,19 @@ const teachFeatures=[
   ['元数据勘误补正','可提交勘误或补充，审核后展示','无','无','无'],
   ['作品原图下载','约 56% 的作品可下载原图（部分作品受版权限制不提供下载服务）','支持下载较小体积的作品图像','未见下载按钮','付费用户可下载']
 ];
-const teachPage=()=>section(11,titles[10],
+const teachPage=()=>section(10,titles[9],
   `<div class="matrix matrix-scroll" tabindex="0" aria-label="四款产品的教学功能对比"><table aria-label="四款产品的教学功能对比">
     <thead><tr><th scope="col">对比功能</th>${searchProducts.map(name=>`<th scope="col">${name}</th>`).join('')}</tr></thead>
     <tbody>${teachFeatures.map(([feature,...cells])=>`<tr><th scope="row">${feature}</th>${cells.map((text,i)=>`<td data-product="${searchProducts[i]}">${text}</td>`).join('')}</tr>`).join('')}</tbody>
   </table></div>`,'','teach-page');
 const sceneCard = (s,i,clone) => `<button data-scene="${i}" ${clone?'tabindex="-1" aria-hidden="true"':`aria-label="${s.video?'播放':'查看'}：${esc(s.title)}"`}><img src="media/scenes/t/${s.id}.webp" alt="">${s.video?'<b>视频</b>':''}<span>${esc(s.title)}</span></button>`;
 const events=()=>{
-  const [start,name,en]=[...chapters].reverse().find(([p])=>p<=14);
+  const [start,name,en]=[...chapters].reverse().find(([p])=>p<=13);
   const wall = scenes.map((s,i)=>sceneCard(s,i,false)).join('');
   const loop = scenes.map((s,i)=>sceneCard(s,i,true)).join('');
   return `<article class="spread halves"><section>
     <div class="heading"><div><div class="eyebrow">${pad(chapters.findIndex(([p])=>p===start)+1)}　${name} <span>/　${en}</span></div>
-    <h1>${titles[13]}</h1></div></div>
+    <h1>${titles[12]}</h1></div></div>
     <h2>活动</h2>${facts([
       ['多种线上活动','线上知识有奖竞猜、名画猜猜猜、艺术拼图挑战赛……'],
       ['线下展览活动','200余种主题展览，结合图文展板、大屏展播与现场竞猜活动。']
@@ -254,11 +248,11 @@ const events=()=>{
       ['院校成果推广服务','可将学校自有教学成果、文化成果制作成专辑，既可在本校各类屏幕、电子白板等设备播放，也可经学校授权后在全国其<b>观致·数字展播系统</b>使用单位推广宣传。<button class="primary inline" data-video="https://cdn.longmai.link/%E8%A7%82%E8%87%B4%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D%C2%B7%E5%86%85%E5%AE%B9%E7%AF%87-720%28%E9%99%95%E8%A5%BF%E9%BE%99%E8%84%89%E4%BA%91%29.mp4">'+playIcon+'了解观致产品</button>']
     ])}</section><section class="scenes" aria-label="应用场景照片，自下向上缓慢滚动"><div class="marquee"><div class="masonry">${wall}</div><div class="masonry">${loop}</div></div></section></article>`;
 };
-const procurement=()=>section(15,'单位接入与采购服务',split(
+const procurement=()=>section(14,'单位接入与采购服务',split(
   `<div class="closing-copy">${facts([
     ['单位接入','校园网固定 IP 授权，校内师生免个人注册直接访问；<br>校外支持学校 VPN、CARSI 认证后访问（也可免费对接校方其他认证系统）。'],
     ['试用评估','邀请专业院系、通识教育部门和馆员共同试用，记录课程备课、文献检索和读者活动的使用反馈。'],
     ['采购与续订','核对授权范围、下载额度、培训与活动支持履约情况；<br>结合访问报表、下载报表、校方自有统计系统数据、师生反馈意见等评估。']
   ])}</div><p class="procurement-note">说明：<br>本资料中艺术维基功能与数据统计日期为2026年12月21日；<br>本资料中友商产品信息经由公开信息整理，无法保证实时性、准确性，请评估单位自行索取相关资料评估对比。</p>`,
   `<section class="contact closing"><h2>艺术维基·全球艺术资源库</h2><p>全新艺境，由此开启</p><p>欢迎试用，敬请指导！</p></section>`,'procurement'));
-const pages=[cover,directory,resources,videoPage,artMajorPage,humanitiesPage,stemPage,scalePage,quality,featurePage,teachPage,rights,review,events,procurement];
+const pages=[cover,directory,resources,artMajorPage,humanitiesPage,stemPage,scalePage,quality,featurePage,teachPage,rights,review,events,procurement];

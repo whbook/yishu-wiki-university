@@ -1,7 +1,7 @@
 'use strict';
 const $ = selector => document.querySelector(selector);
 const main = $('#page'), dialog = $('#overlay');
-const quickPath = [3,5,6,7,8,12,13,15];
+const quickPath = [3,4,5,6,7,11,12,14];
 let current, quick = false, viewer, localOnly = !navigator.onLine;
 let stopCompareLink;
 const fromHash = () => {
@@ -45,7 +45,7 @@ async function openCoverVideo(){
   const player=$('#coverPlayer'), video=player.querySelector('video');
   player.hidden=false;
   video.currentTime=0;
-  video.onerror=()=>show('视频播放提示','请使用 Chrome 或 Edge 打开网站，并检查 media/overview.mp4 是否与网页一同保存在本地。');
+  video.onerror=()=>show('视频播放提示','请使用 Chrome 或 Edge 打开网站，并确认网络可访问介绍视频。');
   try{ if(player.requestFullscreen) await player.requestFullscreen(); }catch{}
   video.play().catch(()=>video.focus());
 }
@@ -78,9 +78,8 @@ function render(){
   $('#prev').disabled=quick?current===quickPath[0]:current===1;
   $('#next').disabled=current===pages.length;
   if(quick) $('#endQuick').onclick=()=>{quick=false;render();};
-  if(current===4) setupVideo();
   if(current===3) setupArt();
-  if(current===9) setupCompare();
+  if(current===8) setupCompare();
 }
 function setupCompare(){
   const fmt=n=>`${n.toLocaleString('en-US',{maximumFractionDigits:1})} MB`;
@@ -169,18 +168,6 @@ function setTabs(id,fn){
     fn(i);
   });
   buttons[0].click();
-}
-function setupVideo(){
-  const video=$('video'), buttons=[...document.querySelectorAll('[data-time]')];
-  buttons.forEach(b=>b.onclick=()=>{
-    video.currentTime=Number(b.dataset.time);
-    video.play().catch(()=>{if(current===4) video.focus();});
-  });
-  video.ontimeupdate=()=>{
-    const active=buttons.filter(b=>Number(b.dataset.time)<=video.currentTime).at(-1);
-    buttons.forEach(b=>b.classList.toggle('active',active===b));
-  };
-  video.onerror=()=>show('视频播放提示','请使用 Chrome 或 Edge 打开网站，并检查 media/overview.mp4 是否与网页一同保存在本地。');
 }
 function setupArt(){
   const open=(i,local,retain=null)=>{
